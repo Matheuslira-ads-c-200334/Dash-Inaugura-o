@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Define que o documento é HTML5 -->
+<html lang="pt-BR"> <!-- Idioma da página: português do Brasil -->
+<head>
+  <meta charset="utf-8"> <!-- Codificação que permite acentos e ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Faz o layout responsivo no celular -->
+  <title>VIVO+ | Dashboard de Inaugurações</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="css/styles.css"> <!-- Carrega todo o visual -->
+</head>
+<body class="geral"> <!-- classe "geral" = Visão geral mostra tudo numa rolagem única -->
+
+  <!-- ============ MENU LATERAL ============ -->
+  <aside class="menu">
+    <div class="logo">vivo<b>+</b></div>
+    <nav id="menu">
+      <!-- data-aba = nome da aba que o botão abre (ver id "aba-..." abaixo) -->
+      <button class="menu__item ativo" data-aba="visao">▦ Visão geral</button>
+      <button class="menu__item" data-aba="lojas">☰ Lojas</button>
+      <button class="menu__item" data-aba="equipamentos">⌨ Equipamentos</button>
+      <button class="menu__item" data-aba="graficos">▮ Gráficos</button>
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+
+    <!-- ============ TOPO (filtro de mês vale para todas as abas) ============ -->
+    <header class="topo">
+      <div>
+        <h1 id="titulo-aba">Visão geral</h1>
+        <p class="subtitulo">Acompanhamento de inaugurações de lojas · dados de exemplo</p>
+      </div>
+      <select id="filtro-mes"><option value="">Todos os meses</option></select>
+    </header>
+
+    <!-- ============ ABA 1: VISÃO GERAL ============ -->
+    <section class="aba ativa" id="aba-visao">
+      <div class="cards" id="kpis"></div> <!-- Os 4 cards são criados pelo JS -->
+      <div class="card">
+        <h2>Próximas inaugurações</h2>
+        <ul class="lista" id="proximas"></ul>
+      </div>
+    </section>
+
+    <!-- ============ ABA 2: LOJAS ============ -->
+    <section class="aba" id="aba-lojas">
+      <div class="card">
+        <h2>Acompanhamento das lojas</h2>
+        <div class="filtros">
+          <input id="filtro-busca" placeholder="Buscar loja, município ou chamado…">
+          <select id="filtro-status"><option value="">Status</option></select>
+          <select id="filtro-uf"><option value="">UF</option></select>
+          <select id="filtro-resp"><option value="">Responsável</option></select>
+          <select id="filtro-tipo"><option value="">Projeto</option></select>
+          <button id="btn-limpar">Limpar</button>
+        </div>
+        <div class="tabela-scroll"> <!-- Permite rolar a tabela no celular -->
+          <table>
+            <thead>
+              <tr>
+                <th>Loja</th><th>Município/UF</th><th>Projeto</th><th>Data final</th>
+                <th>Chamado</th><th>Status</th><th>Responsável</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-lojas"></tbody> <!-- Linhas criadas pelo JS -->
+          </table>
+        </div>
+        <p class="subtitulo" id="contador"></p>
+      </div>
+    </section>
+
+    <!-- ============ ABA 3: EQUIPAMENTOS ============ -->
+    <section class="aba" id="aba-equipamentos">
+      <div class="card">
+        <h2>Controle de equipamentos</h2>
+        <div class="filtros">
+          <select id="filtro-projeto"><option value="">Todos os projetos</option></select>
+          <strong id="total-equip"></strong> <!-- Total geral de itens -->
+        </div>
+        <div class="equip" id="equipamentos"></div>
+      </div>
+    </section>
+
+    <!-- ============ ABA 4: GRÁFICOS ============ -->
+    <section class="aba" id="aba-graficos">
+      <div class="grade2">
+        <div class="card">
+          <h2>Inaugurações mensais</h2>
+          <div class="grafico" id="grafico-mensal"></div>
+          <div class="legenda">
+            <span><i style="background:#b9a2d6"></i>Previstas</span>
+            <span><i style="background:#660099"></i>Finalizadas</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Status das lojas</h2>
+          <div class="grafico" id="grafico-status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip"></div> <!-- Balãozinho que aparece ao passar o mouse nas colunas -->
+
+  <!-- Ordem importa: cada arquivo usa o que os anteriores definem -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
